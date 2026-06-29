@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0B0B14; /* ink - dark premium from brand */
+  color: #FAFAFF; /* smoke */
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum";
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #FF6B6B; /* coral brand accent */
+  outline-offset: 2px;
+}
+
+.premium-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #43D9AD #1F1F32; /* teal accent */
+}
+
+.premium-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.premium-scroll::-webkit-scrollbar-thumb {
+  background: #43D9AD;
+  border-radius: 99px;
+}
+
+.premium-scroll::-webkit-scrollbar-track {
+  background: #1F1F32;
+}
+
+/* Premium brand enhancements - modern, not generic, Citamo feeling */
+.premium-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-color 0.2s;
+  backdrop-filter: blur(12px);
+}
+
+.premium-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 107, 107, 0.2); /* subtle coral */
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #43D9AD 0%, #FF6B6B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.premium-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.premium-button:hover::after {
+  left: 200%;
+}
+
+.premium-button:active {
+  transform: scale(0.985);
+}
+
+/* Modern inputs */
+input, select, textarea {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #43D9AD;
+  box-shadow: 0 0 0 3px rgba(67, 217, 173, 0.1);
+}
+
+/* Premium table / list rows */
+.premium-row {
+  transition: background 0.1s;
+}
+
+.premium-row:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Brand icon treatment */
+.brand-icon {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
